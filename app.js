@@ -80,10 +80,41 @@ function render() {
   progressText.textContent = `${done} / ${total} 完了`;
   if(!list.children.length) list.innerHTML = '<div class="empty">表示する項目がありません。</div>';
 }
+function fillCategorySelect(selected="") {
+  const select = $("#itemCategory");
+  select.innerHTML = "";
+  Object.keys(state[currentPattern] || {}).forEach(cat => {
+    const o = document.createElement("option");
+    o.value = o.textContent = cat;
+    select.appendChild(o);
+  });
+  const add = document.createElement("option");
+  add.value = "__new__";
+  add.textContent = "＋ 新しいカテゴリを作る";
+  select.appendChild(add);
+
+  if(selected && Object.prototype.hasOwnProperty.call(state[currentPattern] || {}, selected)) {
+    select.value = selected;
+  } else if(select.options.length > 1) {
+    select.selectedIndex = 0;
+  } else {
+    select.value = "__new__";
+  }
+  toggleNewCategory();
+}
+function toggleNewCategory() {
+  const isNew = $("#itemCategory").value === "__new__";
+  $("#newCategoryWrap").classList.toggle("hidden", !isNew);
+  $("#newCategory").required = isNew;
+  if(!isNew) $("#newCategory").value = "";
+}
+$("#itemCategory").addEventListener("change", toggleNewCategory);
+
 function openItemDialog(cat="", item=null) {
   editing = item ? {cat, id:item.id} : null;
   $("#itemDialogTitle").textContent = item ? "項目編集" : "項目追加";
-  $("#itemCategory").value = cat;
+  fillCategorySelect(cat);
+  $("#newCategory").value = "";
   $("#itemName").value = item?.name || "";
   $("#itemQty").value = item?.qty || 1;
   $("#itemMemo").value = item?.memo || "";
@@ -92,7 +123,9 @@ function openItemDialog(cat="", item=null) {
 $("#itemForm").addEventListener("submit", e => {
   if(e.submitter?.value==="cancel") return;
   e.preventDefault();
-  const cat=$("#itemCategory").value.trim(), name=$("#itemName").value.trim();
+  let cat = $("#itemCategory").value;
+  if(cat === "__new__") cat = $("#newCategory").value.trim();
+  const name=$("#itemName").value.trim();
   if(!cat||!name) return;
   const qty=Math.max(1,Number($("#itemQty").value)||1), memo=$("#itemMemo").value.trim();
   if(editing) {

@@ -17,5 +17,5 @@ button.secondary{background:#dfe8e1;color:#24342a}button.danger{background:#8e3d
 .empty{text-align:center;color:#6c776f;padding:28px}
 dialog{border:0;border-radius:16px;padding:0;width:min(92vw,460px);box-shadow:0 20px 60px #0005}dialog::backdrop{background:#0008}
 dialog form{padding:18px}dialog h2{margin-top:0}dialog label{display:grid;gap:5px;margin:12px 0;font-weight:700}
-dialog input,dialog textarea{width:100%;padding:10px;border:1px solid #b9c7be;border-radius:9px}
+dialog input,dialog textarea,dialog select{width:100%;padding:10px;border:1px solid #b9c7be;border-radius:9px}
 @media(max-width:560px){.row{flex-wrap:wrap}.toolbar button{flex:1}.item{grid-template-columns:auto 1fr}.item-actions{grid-column:2;flex-wrap:wrap}}

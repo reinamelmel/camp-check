@@ -46,7 +46,12 @@
   <dialog id="itemDialog">
     <form method="dialog" id="itemForm">
       <h2 id="itemDialogTitle">項目追加</h2>
-      <label>カテゴリ<input id="itemCategory" required></label>
+      <label>カテゴリ
+        <select id="itemCategory" required></select>
+      </label>
+      <label id="newCategoryWrap" class="hidden">新しいカテゴリ名
+        <input id="newCategory" placeholder="例：テント類">
+      </label>
       <label>項目名<input id="itemName" required></label>
       <label>個数<input id="itemQty" type="number" min="1" value="1"></label>
       <label>メモ<textarea id="itemMemo" rows="3"></textarea></label>
