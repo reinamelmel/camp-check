@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#28392f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>持ち物チェック</title>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>持ち物チェック</h1>
+      <p id="progressText">0 / 0</p>
+    </div>
+    <button id="installBtn" class="secondary hidden">ホーム画面に追加</button>
+  </header>
+
+  <main>
+    <section class="toolbar card">
+      <label>
+        パターン
+        <select id="patternSelect"></select>
+      </label>
+      <div class="row">
+        <button id="duplicatePattern">複製</button>
+        <button id="newPattern">新規</button>
+        <button id="renamePattern" class="secondary">名前変更</button>
+        <button id="deletePattern" class="danger">削除</button>
+      </div>
+      <div class="row wrap">
+        <label class="switchline"><input type="checkbox" id="uncheckedOnly"> 未チェックのみ</label>
+        <label class="switchline"><input type="checkbox" id="hideExcluded"> 除外を隠す</label>
+      </div>
+      <div class="row">
+        <button id="addItem">項目追加</button>
+        <button id="clearChecks" class="secondary">全チェック解除</button>
+      </div>
+    </section>
+
+    <section id="list"></section>
+  </main>
+
+  <dialog id="itemDialog">
+    <form method="dialog" id="itemForm">
+      <h2 id="itemDialogTitle">項目追加</h2>
+      <label>カテゴリ<input id="itemCategory" required></label>
+      <label>項目名<input id="itemName" required></label>
+      <label>個数<input id="itemQty" type="number" min="1" value="1"></label>
+      <label>メモ<textarea id="itemMemo" rows="3"></textarea></label>
+      <div class="row end">
+        <button value="cancel" class="secondary">キャンセル</button>
+        <button value="default" id="saveItem">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="categoryTemplate">
+    <section class="category card">
+      <h2></h2>
+      <div class="items"></div>
+    </section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
